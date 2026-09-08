@@ -209,7 +209,7 @@ footer{padding:2.4rem 0 3.4rem;font-family:var(--sans);font-size:.72rem;letter-s
     <div class="acts rv d2">
       <a class="btn" href="/card/michael-mckitterick.vcf" download="michael-mckitterick.vcf">Save my contact</a>
       <a class="btn ghost" href="mailto:michael@mxiventures.com?subject=We%20met%20at%20the%20game&body=Hi%20Michael%2C%20it%27s%20___.%20Here%20is%20my%20contact%20info.">Email me yours</a>
-      
+      <a class="btn ghost" href="/card/michael-mckitterick.vcf" id="txt">Text me yours</a>
     </div>
 
     <div class="lines rv d2">
@@ -232,6 +232,19 @@ footer{padding:2.4rem 0 3.4rem;font-family:var(--sans);font-size:.72rem;letter-s
   },{rootMargin:'0px 0px -8% 0px',threshold:.12});
   els.forEach(function(e){io.observe(e)});
   setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},2500);
+})();
+</script>
+<script>
+(function(){
+  var b=document.getElementById('txt'); if(!b) return;
+  b.addEventListener('click',function(ev){
+    ev.preventDefault();
+    fetch('/card/michael-mckitterick.vcf').then(function(r){return r.text()}).then(function(t){
+      var m=t.match(/^TEL[^:]*:(\+?[0-9]+)/m);
+      if(m){location.href='sms:'+m[1]+'?body='+encodeURIComponent("Hi Michael, it%27s ___. Here is my contact info.")}
+      else{location.href=b.getAttribute('href')}
+    }).catch(function(){location.href=b.getAttribute('href')});
+  });
 })();
 </script>
 </body>
