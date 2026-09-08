@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N:McKitterick;Michael;;;
+FN:Michael McKitterick
+ORG:MXI Ventures
+TITLE:Operations and AI Consulting
+EMAIL;TYPE=INTERNET,WORK:michael@mxiventures.com
+URL:https://mxiventures.com
+ADR;TYPE=WORK:;;;Phoenix;AZ;;USA
+NOTE:Operations consulting, AI and automation, custom applications for owner-run businesses.
+END:VCARD
