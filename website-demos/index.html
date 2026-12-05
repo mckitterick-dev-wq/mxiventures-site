@@ -276,7 +276,7 @@ border-radius:2px;padding:.1rem .35rem}
     company, no real reviews, no real license numbers.</p>
   </div>
 
-<footer>MXI Ventures &middot; Phoenix, Arizona</footer>
+<footer>MXI Ventures &middot; Phoenix, Arizona &middot; <a href="https://bizflow.mxiventures.com">Bizflow</a></footer>
 
 </div>
 
@@ -342,6 +342,25 @@ border-radius:2px;padding:.1rem .35rem}
 
   ov.addEventListener('click',function(e){ if(e.target===ov) close(); });
   window.addEventListener('popstate',function(){ close(true); });
+
+  var want=(location.search.match(/[?&]demo=([A-Za-z0-9_-]+)/)||[])[1];
+  if(want){
+    var target=null;
+    document.querySelectorAll('.card').forEach(function(c){
+      if(c.dataset.url.indexOf('/'+want+'/')>-1) target=c;
+    });
+    if(target){
+      last=target;
+      fr.src=target.dataset.url;
+      who.textContent=target.dataset.name;
+      tier.textContent=target.dataset.tier;
+      tier.className='tier '+target.dataset.tierclass;
+      newtab.href=target.dataset.url;
+      ov.classList.add('on');
+      document.body.style.overflow='hidden';
+    }
+
+  }
 })();</script>
 </body>
 </html>
