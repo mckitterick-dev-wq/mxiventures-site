@@ -278,7 +278,65 @@ section>.rv+.cards,section>.label+.cards{margin-top:1.9rem}
   <div class="contact" id="contact">
     <p class="label rv">Get in touch</p>
     <h2 class="rv">Tell me what is going on and I will tell you if I can help.</h2>
-    <p class="rv d1" style="margin-top:1.5rem"><a class="mail" href="mailto:michael@mxiventures.com">michael@mxiventures.com</a></p>
+    <!-- mxi-form -->
+<style>
+.mxi-form{margin-top:1.9rem;max-width:40rem;display:grid;gap:1rem}
+.mxi-form .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:40rem){.mxi-form .row{grid-template-columns:1fr}}
+.mxi-form label{display:grid;gap:.45rem;font-family:var(--sans);font-size:.68rem;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.mxi-form input,.mxi-form textarea{font-family:var(--serif);font-size:1rem;letter-spacing:normal;
+  text-transform:none;color:var(--fg);background:var(--panel);border:1px solid var(--line);
+  border-radius:2px;padding:.75rem .85rem;width:100%;box-sizing:border-box}
+.mxi-form textarea{min-height:7.5rem;resize:vertical}
+.mxi-form input:focus,.mxi-form textarea:focus{outline:1px solid var(--tan);outline-offset:1px;border-color:var(--tan)}
+.mxi-form .trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.mxi-form button{justify-self:start;font-family:var(--sans);font-size:.72rem;letter-spacing:.16em;
+  text-transform:uppercase;font-weight:600;color:var(--ink);background:var(--tan);border:0;
+  border-radius:2px;padding:.95rem 1.5rem;cursor:pointer}
+.mxi-form button:hover{background:var(--tan-hi)}
+.mxi-form button:focus-visible{outline:1px solid var(--tan-hi);outline-offset:3px}
+.mxi-form button[disabled]{opacity:.6;cursor:wait}
+.mxi-form .fine{margin:0;font-size:.86rem;color:rgba(163,174,191,.75);max-width:60ch}
+.mxi-form .said{margin:0;font-family:var(--serif);font-size:1.15rem;color:var(--fg)}
+.mxi-form .said.err{font-size:1rem;color:var(--tan-hi)}
+.mxi-form.sent>:not(.said){display:none}
+</style>
+<form class="mxi-form rv d1" data-form="MXI site: work" data-tags="[&quot;Website form&quot;]">
+  <div class="row"><label>First name<input name="first_name" autocomplete="given-name" required maxlength="80"></label><label>Last name<input name="last_name" autocomplete="family-name" maxlength="80"></label></div>
+  <div class="row"><label>Email<input type="email" name="email" autocomplete="email" required maxlength="200"></label><label>Phone (optional)<input type="tel" name="phone" autocomplete="tel" maxlength="40"></label></div>
+  <label>What is going on?<textarea name="message" maxlength="4000"></textarea></label>
+  <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+  <button type="submit">Send</button>
+  <p class="fine">This goes to Bizflow, the system I keep my conversations in. If you give a phone number, I may call or text you about this. <a href="/privacy/">Privacy</a>.</p>
+  <p class="said" role="status" aria-live="polite" hidden></p>
+</form>
+<script>
+(function(){
+var URL='https://bizflow.mxiventures.com/api/t/mxiventures/ingest/webform';
+function addr(f){return (f.getAttribute('data-mailbox')||'michael')+'@'+'mxiventures.com'}
+document.querySelectorAll('form.mxi-form').forEach(function(f){
+  if(f.getAttribute('data-bound'))return;f.setAttribute('data-bound','1');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var said=f.querySelector('.said'),btn=f.querySelector('button[type=submit]'),d=new FormData(f);
+    var body={form:f.getAttribute('data-form'),tags:JSON.parse(f.getAttribute('data-tags')||'[]')};
+    ['first_name','last_name','email','phone','message','website'].forEach(function(k){
+      var v=(d.get(k)||'').toString().trim();if(v)body[k]=v});
+    btn.disabled=true;said.hidden=true;said.classList.remove('err');
+    fetch(URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+    .then(function(r){if(!r.ok)throw new Error(r.status);
+      said.textContent=f.getAttribute('data-thanks')||'Thank you. I have it, and I will be in touch.';
+      said.hidden=false;f.classList.add('sent');
+      f.dispatchEvent(new CustomEvent('mxi:sent',{bubbles:true,detail:body}))})
+    .catch(function(){
+      said.textContent='That did not go through. Please email '+addr(f)+' instead.';
+      said.classList.add('err');said.hidden=false;btn.disabled=false});
+  });
+});
+})();
+</script>
+    <!-- /mxi-form -->
   </div>
 
 <footer>MXI Ventures &middot; Phoenix, Arizona &middot; <a href="https://bizflow.mxiventures.com">Bizflow</a> &middot; <a href="/privacy/">Privacy</a></footer>

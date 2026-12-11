@@ -292,13 +292,71 @@ section>.rv+.cards,section>.label+.cards{margin-top:1.9rem}
 <div class="cards rows"><div class="card rv"><div class="ch"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20.5V9.5l8-6 8 6v11"/><path d="M4 20.5h16"/><circle cx="12" cy="12.5" r="3"/><path d="M14.2 14.7 16.5 17"/></svg><h3>Operational due diligence on a target</h3></div><div class="cb"><p>The financials tell you what happened.</p><details class="more"><summary>Read more</summary><div><p>They do not tell you whether it can happen again without the owner in the building.</p><p>I look at the operation itself: what the systems actually do as opposed to what they were sold as, where the business depends on one person, how much of the margin is real and how much is deferred maintenance, what customer and supplier concentration looks like underneath the summary, and what integration will genuinely cost after close. I have run the post-merger version of this from the inside, which is a different vantage point from reading a data room.</p></div></details></div></div><div class="card rv d1"><div class="ch"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h3.5M17.5 12H21"/><rect x="6.5" y="9" width="5" height="6" rx="2.4"/><rect x="12.5" y="9" width="5" height="6" rx="2.4" stroke-dasharray="2.2 2"/><path d="M12 3.5v3M12 17.5v3"/></svg><h3>Industry and supply chain research</h3></div><div class="cb"><p>Manufacturing, distribution, aerospace and defense, construction, real estate.</p><details class="more"><summary>Read more</summary><div><p>What a sector actually looks like at ground level, who the real counterparties are, where the constraints sit, and what the compliance burden does to the economics.</p></div></details></div></div><div class="card rv d2"><div class="ch"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h9l5 5v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5"/><path d="M7.5 12.5h9M7.5 16h6"/><path d="M7.5 9h3"/></svg><h3>Research against the public record</h3></div><div class="cb"><p>Licensing, registration, corporate filings and regulator records.</p><details class="more"><summary>Read more</summary><div><p>What the record actually says about a party, as opposed to what the party says about itself, cited so you or your counsel can check every line.</p></div></details></div></div><div class="card rv d3"><div class="ch"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 1 1 2.9 2.8V14"/><circle cx="12.4" cy="16.8" r=".85" fill="currentColor" stroke="none"/></svg><h3>Other research</h3></div><div class="cb"><p>If the question is specific, defensible and somebody is going to be asked to stand behind the answer, it probably fits.</p><details class="more"><summary>Read more</summary><div><p>Ask.</p></div></details></div></div></div>
 </section>
 <section>
-<div class="one"><h2 class="rv">How it works</h2><div class="rv d1"><p><strong>Scope, deadline and price are agreed before I start.</strong> You get a written scope that says what questions will be answered, what sources will be used, and when it lands. Fixed price, quoted per piece of work.</p><p><strong>You get the evidence, not just the conclusion.</strong> Findings are cited to something you can go and check yourself.</p><p><strong>You get what I could not establish</strong>, named as such, rather than smoothed over.</p><p><strong>If I got something wrong, fixing it is free.</strong> That is a correction, not a revision.</p><p><strong><a href="mailto:michael@mxiventures.com">michael@mxiventures.com</a></strong></p></div></div>
+<div class="one"><h2 class="rv">How it works</h2><div class="rv d1"><p><strong>Scope, deadline and price are agreed before I start.</strong> You get a written scope that says what questions will be answered, what sources will be used, and when it lands. Fixed price, quoted per piece of work.</p><p><strong>You get the evidence, not just the conclusion.</strong> Findings are cited to something you can go and check yourself.</p><p><strong>You get what I could not establish</strong>, named as such, rather than smoothed over.</p><p><strong>If I got something wrong, fixing it is free.</strong> That is a correction, not a revision.</p></div></div>
 </section>
 
   <div class="contact" id="contact">
     <p class="label rv">Get in touch</p>
     <h2 class="rv">Tell me what is going on and I will tell you if I can help.</h2>
-    <p class="rv d1" style="margin-top:1.5rem"><a class="mail" href="mailto:michael@mxiventures.com">michael@mxiventures.com</a></p>
+    <!-- mxi-form -->
+<style>
+.mxi-form{margin-top:1.9rem;max-width:40rem;display:grid;gap:1rem}
+.mxi-form .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:40rem){.mxi-form .row{grid-template-columns:1fr}}
+.mxi-form label{display:grid;gap:.45rem;font-family:var(--sans);font-size:.68rem;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.mxi-form input,.mxi-form textarea{font-family:var(--serif);font-size:1rem;letter-spacing:normal;
+  text-transform:none;color:var(--fg);background:var(--panel);border:1px solid var(--line);
+  border-radius:2px;padding:.75rem .85rem;width:100%;box-sizing:border-box}
+.mxi-form textarea{min-height:7.5rem;resize:vertical}
+.mxi-form input:focus,.mxi-form textarea:focus{outline:1px solid var(--tan);outline-offset:1px;border-color:var(--tan)}
+.mxi-form .trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.mxi-form button{justify-self:start;font-family:var(--sans);font-size:.72rem;letter-spacing:.16em;
+  text-transform:uppercase;font-weight:600;color:var(--ink);background:var(--tan);border:0;
+  border-radius:2px;padding:.95rem 1.5rem;cursor:pointer}
+.mxi-form button:hover{background:var(--tan-hi)}
+.mxi-form button:focus-visible{outline:1px solid var(--tan-hi);outline-offset:3px}
+.mxi-form button[disabled]{opacity:.6;cursor:wait}
+.mxi-form .fine{margin:0;font-size:.86rem;color:rgba(163,174,191,.75);max-width:60ch}
+.mxi-form .said{margin:0;font-family:var(--serif);font-size:1.15rem;color:var(--fg)}
+.mxi-form .said.err{font-size:1rem;color:var(--tan-hi)}
+.mxi-form.sent>:not(.said){display:none}
+</style>
+<form class="mxi-form rv d1" data-form="MXI site: research" data-tags="[&quot;Website form&quot;]">
+  <div class="row"><label>First name<input name="first_name" autocomplete="given-name" required maxlength="80"></label><label>Last name<input name="last_name" autocomplete="family-name" maxlength="80"></label></div>
+  <div class="row"><label>Email<input type="email" name="email" autocomplete="email" required maxlength="200"></label><label>Phone (optional)<input type="tel" name="phone" autocomplete="tel" maxlength="40"></label></div>
+  <label>What is going on?<textarea name="message" maxlength="4000"></textarea></label>
+  <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+  <button type="submit">Send</button>
+  <p class="fine">This goes to Bizflow, the system I keep my conversations in. If you give a phone number, I may call or text you about this. <a href="/privacy/">Privacy</a>.</p>
+  <p class="said" role="status" aria-live="polite" hidden></p>
+</form>
+<script>
+(function(){
+var URL='https://bizflow.mxiventures.com/api/t/mxiventures/ingest/webform';
+function addr(f){return (f.getAttribute('data-mailbox')||'michael')+'@'+'mxiventures.com'}
+document.querySelectorAll('form.mxi-form').forEach(function(f){
+  if(f.getAttribute('data-bound'))return;f.setAttribute('data-bound','1');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var said=f.querySelector('.said'),btn=f.querySelector('button[type=submit]'),d=new FormData(f);
+    var body={form:f.getAttribute('data-form'),tags:JSON.parse(f.getAttribute('data-tags')||'[]')};
+    ['first_name','last_name','email','phone','message','website'].forEach(function(k){
+      var v=(d.get(k)||'').toString().trim();if(v)body[k]=v});
+    btn.disabled=true;said.hidden=true;said.classList.remove('err');
+    fetch(URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+    .then(function(r){if(!r.ok)throw new Error(r.status);
+      said.textContent=f.getAttribute('data-thanks')||'Thank you. I have it, and I will be in touch.';
+      said.hidden=false;f.classList.add('sent');
+      f.dispatchEvent(new CustomEvent('mxi:sent',{bubbles:true,detail:body}))})
+    .catch(function(){
+      said.textContent='That did not go through. Please email '+addr(f)+' instead.';
+      said.classList.add('err');said.hidden=false;btn.disabled=false});
+  });
+});
+})();
+</script>
+    <!-- /mxi-form -->
   </div>
 
 <footer>MXI Ventures &middot; Phoenix, Arizona &middot; <a href="https://bizflow.mxiventures.com">Bizflow</a> &middot; <a href="/privacy/">Privacy</a></footer>
