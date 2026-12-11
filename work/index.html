@@ -43,7 +43,7 @@ header{padding:2.1rem 0 0}
   color:var(--fg);border:0;font-weight:600}
 .mark b{color:var(--tan);font-weight:600}
 nav{font-family:var(--sans);font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;
-  display:flex;gap:1.7rem}
+  display:flex;gap:1.7rem;flex-wrap:wrap;row-gap:.55rem}
 nav a{border:0;color:var(--dim)}
 nav a:hover{color:var(--tan)}
 
@@ -223,6 +223,7 @@ section>.rv+.cards,section>.label+.cards{margin-top:1.9rem}
     <div class="bar">
       <a class="mark" href="/">MXI <b>Ventures</b></a>
       <nav>
+        <a href="/bizflow/">Bizflow</a>
         <a href="/operations/">Operations</a>
         <a href="/research/">Research</a>
         <a href="/websites/">Websites</a>
@@ -280,7 +281,8 @@ section>.rv+.cards,section>.label+.cards{margin-top:1.9rem}
     <h2 class="rv">Tell me what is going on and I will tell you if I can help.</h2>
     <!-- mxi-form -->
 <style>
-.mxi-form{margin-top:1.9rem;max-width:40rem;display:grid;gap:1rem}
+/* Centered in its section on every page (Michael, 12-11). */
+.mxi-form{margin:1.9rem auto 0;max-width:40rem;display:grid;gap:1rem}
 .mxi-form .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 @media (max-width:40rem){.mxi-form .row{grid-template-columns:1fr}}
 .mxi-form label{display:grid;gap:.45rem;font-family:var(--sans);font-size:.68rem;
